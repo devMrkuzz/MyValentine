@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For My Love ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Georgia", serif;
+        background: linear-gradient(to right, #ff9a9e, #fad0c4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 40px;
+        border-radius: 20px;
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      p {
+        font-size: 18px;
+        line-height: 1.6;
+      }
+
+      button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4b5c;
+        color: white;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+      }
+
+      button:hover {
+        background: #ff1e3c;
+      }
+
+      input {
+        padding: 10px;
+        margin: 10px;
+        border-radius: 20px;
+        border: none;
+        width: 200px;
+        text-align: center;
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      .letter {
+        text-align: left;
+        max-height: 400px;
+        overflow-y: auto;
+        padding-right: 10px;
+      }
+
+      .heart {
+        position: fixed;
+        top: -10px;
+        color: red;
+        animation: fall 5s linear infinite;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(100vh);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- INTRO PAGE -->
+    <div class="card" id="introPage">
+      <h1>Happy Valentine's Day ❤️</h1>
+      <p>
+        I made something special for you. Before you see it, I just want to
+        say... You mean everything to me.
+      </p>
+      <button onclick="showLogin()">Continue 💌</button>
+    </div>
+
+    <!-- LOGIN PAGE -->
+    <div class="card hidden" id="loginPage">
+      <h1>Login For Your Letter 💖</h1>
+      <h1>0120 | 0214</h1>
+      <input type="text" id="username" placeholder="Username" /><br />
+      <input type="password" id="password" placeholder="Password" /><br />
+      <button onclick="login()">Open My Letter</button>
+      <p id="error" style="color: yellow"></p>
+    </div>
+
+    <!-- LETTER PAGE -->
+    <div class="card hidden" id="letterPage">
+      <h1>To My Beautiful Love ❤️</h1>
+      <div class="letter">
+        <!-- ✏️ EDIT YOUR MESSAGE HERE -->
+        <p>
+          Hello love, From the moment you came into my life, everything changed
+          in the most beautiful way. You became my peace when I'm stressed, my
+          smile when I'm tired, and my strength when I feel weak. I am so
+          grateful for every laugh we share, every deep conversations sometimes,
+          and even the simple moments that mean so much to me because they are
+          with you. Loving you is the easiest and best decision I’ve ever made.
+          I promise to cherish you, support you, and choose you every single
+          day. You are my today, my tomorrow, and my always. Happy Valentine's
+          Day, love. Pasensya kung puro away tayo simula pa nung last week, nag
+          tatampo lang ako minsan at gusto ng assurance. I Love You! ❤️
+        </p>
+
+        <!-- END OF MESSAGE -->
+      </div>
+    </div>
+
+    <script>
+      function showLogin() {
+        document.getElementById("introPage").classList.add("hidden");
+        document.getElementById("loginPage").classList.remove("hidden");
+      }
+
+      function login() {
+        const user = document.getElementById("username").value;
+        const pass = document.getElementById("password").value;
+
+        // CHANGE THESE CREDENTIALS
+        if (user === "0120" && pass === "0214") {
+          document.getElementById("loginPage").classList.add("hidden");
+          document.getElementById("letterPage").classList.remove("hidden");
+        } else {
+          document.getElementById("error").innerText =
+            "Wrong password baby 😅 Try again ❤️";
+        }
+      }
+
+      // Floating hearts
+      setInterval(() => {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }, 500);
+    </script>
+  </body>
+</html>
